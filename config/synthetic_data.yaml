@@ -1,0 +1,87 @@
+# Synthetic Data Generation Configuration
+# This describes business assumptions. It does not generate business records.
+
+# CFS Baseline
+
+# Temporal Distribution
+simulation:
+  shipment_count: 1000
+  start_date: "2024-01-01"
+  cutoff_date: "2025-06-30"
+  random_seed: 42
+  quarterly_variation: 0.15
+
+sampling:
+  sctg_codes:
+    - "35"
+    
+  mode_codes:
+    - "21"
+    - "111"
+    - "14"
+    # - "999"
+
+network:
+  facilities_per_area:
+    "06-348": 3
+    "48-206": 3
+    "06-488": 2
+    "48-288": 2
+    "17-176": 2
+    "36-408": 2
+
+  area_pairs:
+    - ["06-348", "06-348"]
+    - ["48-206", "48-206"]
+    - ["06-348", "06-488"]
+    - ["48-206", "48-288"]
+    - ["06-348", "48-206"]
+    - ["06-348", "17-176"]
+    - ["06-348", "36-408"]
+    - ["48-206", "17-176"]
+
+# Customer generation rules
+customers:
+  count: 20
+  weighted_demand: true
+
+# Carrier configuration
+carriers:
+  service_groups:
+    - count: 2
+      modes: ["21"]
+
+    - count: 2
+      modes: ["111"]
+
+    - count: 2
+      modes: ["14"]
+
+    - count: 1
+      modes: ["21", "111"]
+
+    - count: 1
+      modes: ["21", "14"]
+
+# Service reliability behavior
+service:
+  late_pickup_probability_range: [0.05, 0.20]
+  late_delivery_probability_range: [0.05, 0.20]
+
+# Commercial and financial behavior
+financials:
+  pricing_basis:
+    "21": weight
+    "111": distance
+    "14": weight
+
+  customer_markup_range: [0.10, 0.25]
+
+  invoice:
+    issuance_delay_days: [0, 3]
+    payment_terms_days: 30
+
+  payment:
+    delay_days: [5, 45]
+
+
