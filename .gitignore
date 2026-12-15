@@ -1,0 +1,34 @@
+# Local configuration and credentials
+config/config.yaml
+
+# Large CSV data files
+data/reference/cfs_2022_pums.csv
+# Milestones
+/milestones
+
+# Scratch
+/scratch
+sql/ops/scratch.sql
+
+# Python virtual environments
+.venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+
+# Testing artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter Notebook artifacts
+.ipynb_checkpoints/
+
+# Logging
+logs/

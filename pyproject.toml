@@ -1,0 +1,35 @@
+# FREIGHT TRANSPORTATION INTELLIGENCE
+
+[project]
+name = 'freight-transportation-intelligence'
+version= '2026.12.13'
+description= "Centralized OLAP warehouse to  ..."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+authors =[
+    {name = 'Alejandro Tovar Castillo'},
+    {name = 'Soichiro Hiroshima'}
+    ]
+
+dependencies = [
+    # ==========================
+    # FREIGHT INTELLIGENCE - Requirements
+    # ==========================
+    "faker>=40.69.0",
+    "numpy>=2.2.6",
+    "openpyxl>=3.1.5",
+    "pandas>=2.3.3",
+    "psycopg2>=2.9.13",
+    "psycopg[binary]>=3.3.10",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.4",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.3.0",
+    "matplotlib>=3.10.9",
+    "nbconvert>=7.17.2",
+    "pytest>=9.2.0",
+    "seaborn>=0.13.2",
+]
